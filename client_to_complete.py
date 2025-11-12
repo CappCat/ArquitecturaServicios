@@ -2,6 +2,26 @@ import requests
 import time
 import threading
 
+# RESPUESTAS A LAS PREGUNTAS (resumido y comentado):
+# 1) Estructura de datos: ¿Cómo se almacenan los usuarios?
+#    - Los datos reales de usuarios están en el servidor (ver `server.py`), en el diccionario
+#      `users_db` (almacenamiento en memoria). El cliente no guarda usuarios localmente.
+#
+# 2) Endpoints disponibles: ¿Qué rutas expone la API?
+#    - GET  /api/users/<id>  -> obtener usuario (200 si existe, 404 si no existe)
+#    - POST /api/users       -> crear usuario enviando JSON {"name":..., "email":...} (201 si creado)
+#    - Estas rutas están definidas en `server.py`.
+#
+# 3) Comportamiento síncrono: ¿Dónde se simula el procesamiento?
+#    - El servidor simula procesamiento bloqueante con `time.sleep(...)` dentro de sus endpoints.
+#    - En el cliente, las llamadas `requests.get` y `requests.post` son síncronas: el cliente espera
+#      la respuesta HTTP antes de continuar (bloqueo del hilo del cliente).
+#
+# 4) Respuestas: ¿Qué formato tienen las respuestas exitosas y de error?
+#    - Éxito: JSON {"status": "success", "data": <usuario>} con código HTTP 200 o 201.
+#    - Error: JSON {"status": "error", "message": "..."} con código HTTP 400 o 404.
+#
+
 def get_user_sync(user_id):
     """Función síncrona para obtener un usuario"""
     print(f"📤 Cliente: Solicitando usuario {user_id}...")

@@ -1,6 +1,28 @@
 from flask import Flask, jsonify, request  # Flask expone un servidor web WSGI y utilidades para JSON y request
 import time  # Se usa para simular esperas (bloqueo) => comportamiento SÍNCRONO
 
+# RESPUESTAS A LAS PREGUNTAS (resumido y comentado):
+# 1) Estructura de datos: ¿Cómo se almacenan los usuarios?
+#    - En este proyecto los usuarios se almacenan en memoria en el diccionario `users_db`.
+#      Cada entrada tiene la forma: {id: {"id": id, "name": name, "email": email}}.
+#      No hay persistencia entre ejecuciones; es un almacenamiento volátil (simulación).
+#
+# 2) Endpoints disponibles: ¿Qué rutas expone la API?
+#    - GET  /api/users/<int:user_id>  -> Obtener usuario por id (200 si existe, 404 si no).
+#    - POST /api/users                -> Crear nuevo usuario con JSON {"name", "email"} (201 si creado, 400 si faltan campos).
+#
+# 3) Comportamiento síncrono: ¿Dónde se simula el procesamiento?
+#    - En los endpoints se llama a `time.sleep(...)` para simular tiempo de procesamiento/IO.
+#      Esto bloquea el hilo que atiende la petición, por lo que el comportamiento ES SÍNCRONO.
+#      Ejemplos: `time.sleep(2)` en `get_user` y `time.sleep(1)` en `create_user`.
+#    - Además, el cliente que consume la API (client_to_complete.py) hace llamadas síncronas
+#      con `requests.get` / `requests.post` y espera la respuesta.
+#
+# 4) Respuestas: ¿Qué formato tienen las respuestas exitosas y de error?
+#    - Respuestas exitosas: JSON con estructura {"status": "success", "data": <objeto_usuario>} y códigos HTTP 200 o 201.
+#    - Respuestas de error: JSON con estructura {"status": "error", "message": "..."} y códigos HTTP 400 o 404 según el caso.
+#
+
 #Abiud Vera 
 
 
