@@ -55,12 +55,4 @@ python client_to_complete.py
 
 El cliente hará peticiones síncronas al servidor y mostrará en consola los tiempos y respuestas.
 
-Notas de arquitectura
----------------------
-- Este proyecto es un ejemplo educativo: no está pensado para producción.
-- Para un comportamiento no bloqueante en producción conviene usar un stack ASGI (por ejemplo FastAPI + Uvicorn)
-  y persistencia real (base de datos).
 
-Contacto
---------
-Código y trabajo por Abiud Vera (comentarios inline en los scripts).
